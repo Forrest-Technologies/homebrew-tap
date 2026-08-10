@@ -7,9 +7,14 @@ cask "for-rest" do
   desc "Local-first, code-first API workbench for people who live in an IDE"
   homepage "https://github.com/Forrest-Technologies/for-rest"
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "For-Rest.app"
+
+  zap trash: [
+    "~/Library/Application Support/ForRest",
+    "~/Library/Containers/com.forrest.maui",
+  ]
 
   caveats <<~EOS
     For-Rest is currently distributed unsigned (no Apple Developer certificate),
@@ -22,9 +27,4 @@ cask "for-rest" do
       Right-click For-Rest.app in /Applications and choose "Open",
       or allow it under System Settings > Privacy & Security.
   EOS
-
-  zap trash: [
-    "~/Library/Containers/com.forrest.maui",
-    "~/Library/Application Support/ForRest",
-  ]
 end
