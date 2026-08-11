@@ -18,13 +18,12 @@ cask "for-rest" do
 
   caveats <<~EOS
     For-Rest is currently distributed unsigned (no Apple Developer certificate),
-    so macOS Gatekeeper will quarantine it on first launch.
+    so macOS Gatekeeper will block the first launch.
 
-    Either install without quarantine:
-      brew install --cask --no-quarantine for-rest
+    Approve it once, either by removing the quarantine attribute:
+      xattr -dr com.apple.quarantine /Applications/For-Rest.app
 
-    Or, after installing, approve it once:
-      Right-click For-Rest.app in /Applications and choose "Open",
-      or allow it under System Settings > Privacy & Security.
+    Or: right-click For-Rest.app in /Applications and choose "Open",
+    or allow it under System Settings > Privacy & Security.
   EOS
 end

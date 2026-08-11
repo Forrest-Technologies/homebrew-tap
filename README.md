@@ -5,17 +5,23 @@ Homebrew formulae and casks for [For-Rest](https://github.com/Forrest-Technologi
 ## Install
 
 ```bash
-brew install --cask --no-quarantine forrest-technologies/tap/for-rest
+brew install --cask forrest-technologies/tap/for-rest
 ```
 
-`--no-quarantine` is recommended because For-Rest is currently distributed unsigned (no Apple Developer certificate yet). Without it, macOS Gatekeeper will block the first launch until you right-click the app in `/Applications` and choose **Open**.
+For-Rest is currently distributed unsigned (no Apple Developer certificate yet), so macOS Gatekeeper blocks the first launch. Approve it once with:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/For-Rest.app
+```
+
+or right-click `For-Rest.app` in `/Applications` and choose **Open**. (Homebrew 6 removed the old `--no-quarantine` flag.)
 
 ## Upgrade
 
 The cask tracks the latest GitHub release. To update:
 
 ```bash
-brew reinstall --cask --no-quarantine for-rest
+brew reinstall --cask for-rest
 ```
 
 ## Uninstall
